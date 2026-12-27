@@ -24,10 +24,15 @@
   <div class="row">
     <label class="field">Fit<select id="mode"><option value="cover">Fill and crop</option><option value="contain">Fit whole photo</option><option value="blur">Fit on blurred background</option></select></label>
     <label class="field">Background (for Fit)<input id="bg" type="color" value="#ffffff"></label>
-    <label class="field">JPEG quality<input id="q" type="range" min="0.5" max="0.95" step="0.05" value="0.88"></label>
+    <label class="field" id="zoomWrap">Zoom <output id="zoomOut">1.0×</output><input id="zoom" type="range" min="1" max="3" step="0.1" value="1"></label>
+    <label class="field">Format<select id="fmt"><option value="image/jpeg">JPEG (photos)</option><option value="image/png">PNG (logos, text)</option><option value="image/webp">WebP</option></select></label>
+    <label class="field">Quality<input id="q" type="range" min="0.5" max="0.95" step="0.05" value="0.88"></label>
+    <label class="field"><span><input id="safe" type="checkbox" checked> Show where buttons and crops cover the image</span></label>
   </div>
+  <p class="note">The red areas are only shown here, not in the downloads. You can also paste a photo with Ctrl+V.</p>
 </section>
-<section class="card"><h2>Sizes</h2><div class="row"><button id="all" type="button">Select all</button><button id="none" type="button">Select none</button></div><div class="presets" id="presets"></div><p class="note">Common sizes in 2026; platforms change them now and then.</p></section>
+<section class="card"><h2>Sizes</h2><div class="row"><button id="all" type="button">Select all</button><button id="none" type="button">Select none</button></div><div class="row groups" id="groups"></div><div class="presets" id="presets"></div>
+  <details><summary>Add your own size</summary><div class="row"><label class="field">Name<input id="cName" placeholder="Shop banner"></label><label class="field">Width<input id="cW" type="number" min="16" max="8000" value="1920"></label><label class="field">Height<input id="cH" type="number" min="16" max="8000" value="600"></label><button id="addSize" type="button">Add</button></div><p class="note" id="cMsg" aria-live="polite"></p></details><p class="note">Common sizes in 2026; platforms change them now and then.</p></section>
 <section class="card"><div class="row"><button class="primary" id="zip" type="button" disabled>Download selected (ZIP)</button><span class="note" id="status"></span></div><div class="grid" id="grid"></div></section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/social-image-resizer">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
